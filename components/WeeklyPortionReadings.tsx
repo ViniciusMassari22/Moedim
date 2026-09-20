@@ -15,19 +15,23 @@ export const WeeklyPortionReadings = ({
         <Text className='text-jewish-primary-foreground font-semibold'>
           Torá:
         </Text>
-        <Text className='text-jewish-muted'>{readings?.torah || 'N/A'}</Text>
+        <Text className='text-jewish-primary-foreground/80 dark:text-jewish-primary-foreground'>
+          {readings?.torah || 'N/A'}
+        </Text>
       </HStack>
       <HStack className='gap-1'>
         <Text className='text-jewish-primary-foreground font-semibold'>
           Haftará:
         </Text>
-        <Text className='text-jewish-muted'>{readings?.prophets || 'N/A'}</Text>
+        <Text className='text-jewish-primary-foreground/80 dark:text-jewish-primary-foreground'>
+          {readings?.prophets || 'N/A'}
+        </Text>
       </HStack>
       <HStack className='gap-1'>
         <Text className='text-jewish-primary-foreground font-semibold'>
           Brit Chadashá:
         </Text>
-        <Text className='text-jewish-muted '>
+        <Text className='text-jewish-primary-foreground/80 dark:text-jewish-primary-foreground'>
           {readings?.newTestament[0] || 'N/A'}
         </Text>
       </HStack>

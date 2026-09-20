@@ -32,16 +32,16 @@ export const NextShabbatCard = () => {
           <Box className='bg-jewish-primary-foreground/10 opacity-80 border rounded-lg border-transparent p-1.5'>
             <CandlesIcons color='gold' />
           </Box>
-          {/* <Text className='font-display text-lg opacity-80 text-jewish-primary-foreground'>
+           <Text className='font-display text-lg text-jewish-primary-foreground'>
             שבת וירא
-          </Text> */}
+          </Text> 
         </HStack>
         <Text className='font-display font-bold text-2xl text-jewish-primary-foreground pb-2'>
           {nextShabbatInfo?.parashahTitle
             ? `Parashá ${nextShabbatInfo.parashahTitle}`
             : 'N/A'}
         </Text>
-        <Text className='text-base mb-4 capitalize text-jewish-primary-foreground/80'>
+        <Text className='text-base mb-4 capitalize text-jewish-primary-foreground'>
           {nextShabbatDate}
         </Text>
 

@@ -10,6 +10,16 @@ import {
 import '@hebcal/locales';
 import { isPast, isSameDay } from 'date-fns';
 
+/**
+ * Cria as opções do calendário usado para buscar eventos de Shabbat do mês atual.
+ *
+ * Esse calendário inclui apenas dados relevantes para candle lighting, havdalah e
+ * parashá, e serve para montar o card do próximo Shabbat e o cálculo das datas.
+ *
+ * @param year Ano base do calendário.
+ * @param month Mês base, em formato JavaScript (0 = janeiro, 11 = dezembro).
+ * @returns Configuração do Hebcal para o intervalo mensal do Shabbat.
+ */
 function getCalendarOptions(year: number, month: number): CalOptions {
   const start = new Date(year, month, 1);
   const end = new Date(year, month + 1, 0);
@@ -35,8 +45,17 @@ function getCalendarOptions(year: number, month: number): CalOptions {
   };
 }
 
+/**
+ * Cria as opções do calendário usado para buscar festas e feriados do ano.
+ *
+ * Diferente do calendário de Shabbat, este inclui feriados, festas menores e
+ * maiores, além de fastos e rosh chodesh, para alimentar a listagem de festas.
+ *
+ * @param year Ano em que as festas serão consultadas.
+ * @returns Configuração do Hebcal para o calendário anual de festas.
+ */
 function getFeastsCalendarOptions(year: number): CalOptions {
-  const start = new Date(year, 0, 1);
+  const start = new Date();
   const end = new Date(year, 11, 31);
 
   return {
@@ -80,6 +99,17 @@ let parashiot = shabbattot.filter((ev) =>
   ev.getCategories().includes('parashat'),
 ) as ParshaEvent[];
 
+/**
+ * Busca o próximo Shabbat válido a partir do calendário mensal atual.
+ *
+ * A função percorre os eventos de Shabbat, identifica o primeiro evento de parashá
+ * que ainda não passou (ou que acontece hoje) e, em seguida, usa o evento anterior
+ * como candle lighting e o evento seguinte como havdalah para montar o payload do
+ * próximo Shabbat.
+ *
+ * @returns Um objeto com o horário de candle lighting, o título da parashá e o
+ * horário da havdalah, ou `null` quando não encontra um próximo evento válido.
+ */
 function nextShabbat() {
   let candleLighting: CandleLightingEvent | null = null;
   let shabbat: ParshaEvent | null = null;
@@ -87,7 +117,7 @@ function nextShabbat() {
   for (let i = 0; i < shabbattot.length; i++) {
     const event = shabbattot[i];
 
-    // if it's a parashat and it's not in the past or it's the same day, we consider it the next shabbat.
+    // Se é uma parashá e não está no passado ou é o mesmo dia, consideramos como o próximo shabbat.
     if (
       (event.getCategories().includes('parashat') && !isPast(event.greg())) ||
       (event.getCategories().includes('parashat') &&

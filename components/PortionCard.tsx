@@ -29,7 +29,7 @@ export const PortionCard = ({
   const formattedDate = format(date, 'dd MMM', { locale: ptBR });
   return (
     <Card
-      className={`mr-3 rounded-lg  w-80 border ${isNextShabbat ? ' border-t-0 border-r-2 border-b-2 border-l-2  border-r-jewish-gold border-jewish-gold' : 'border-gray-300'}`}
+      className={`mr-3 rounded-lg  w-80 border ${isNextShabbat ? ' border-t-0 border-r-2 border-b-2 border-l-2  border-r-jewish-gold border-jewish-gold' : 'border-gray-300 dark:border-jewish-secondary'}`}
     >
       <VStack className='px-2 pb-2 rounded-lg'>
         <HStack className='justify-between '>
@@ -51,7 +51,7 @@ export const PortionCard = ({
           </Box>
         </HStack>
 
-        <Text className='mt-2 font-display text-lg font-bold leading-tight '>
+        <Text className='mt-2 font-display text-jewish-foreground text-lg font-bold leading-tight '>
           Parashá {parashaName}
         </Text>
         <Text className='text-base text-muted-foreground font-display mb-3'>

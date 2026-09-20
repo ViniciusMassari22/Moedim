@@ -3,7 +3,7 @@ import Svg, { Ellipse, Path, SvgProps } from 'react-native-svg';
 
 const ShofarIconSVG = (props: SvgProps) => (
   <Svg
-    stroke={props.stroke ?? '#000'}
+    stroke={props.stroke ?? 'currentColor'}
     viewBox='0 0 64 64'
     width={props.width ?? 24}
     height={props.height ?? 24}

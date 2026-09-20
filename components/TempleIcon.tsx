@@ -5,7 +5,7 @@ const SvgComponent = (props: SvgProps) => (
   <Svg
     viewBox='0 0 640 640'
     {...props}
-    stroke={props.stroke ?? '#000'}
+    stroke={props.stroke ?? 'currentColor'}
     width={props.width ?? 24}
     height={props.height ?? 24}
   >

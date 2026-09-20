@@ -3,7 +3,7 @@ import { memo } from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 const SvgComponent = (props: SvgProps) => (
   <Svg
-    stroke={props.stroke ?? '#000'}
+    stroke={props.stroke ?? 'currentColor'}
     width={props.width ?? 24}
     height={props.height ?? 24}
     viewBox='0 0 640 640'

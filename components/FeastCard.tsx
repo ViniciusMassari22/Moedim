@@ -58,21 +58,25 @@ export const FeastCard = ({
   const formattedDate = format(feastDate, 'dd MMM', { locale: ptBR });
   return (
     <Card
-      className={` ${isMajor ? 'border-l-jewish-gold bg-jewish-gold/5' : ' border-l-jewish-blue-light   '}  border-l-4 flex justify-between flex-row items-center my-1`}
+      className={` ${isMajor ? 'border-l-jewish-gold bg-jewish-gold/10 dark:bg-jewish-gold/20' : ' border-l-jewish-blue-light bg-jewish-blue-sky/20 dark:bg-jewish-blue-sky/30'}  border-l-4 flex justify-between flex-row items-center my-1`}
     >
       <HStack className='gap-3 '>
         <View
-          className={`w-12 h-12 rounded-lg ${isMajor ? 'bg-jewish-gold/10' : 'bg-jewish-blue-sky'}  items-center justify-center self-start`}
+          className={`w-12 h-12 rounded-lg ${
+            isMajor
+              ? 'bg-jewish-gold/10 text-jewish-gold-dark dark:bg-jewish-gold/20 dark:text-jewish-gold-light'
+              : 'bg-jewish-blue-sky text-jewish-blue-deep dark:bg-jewish-blue-light/20 dark:text-jewish-blue-light'
+          } items-center justify-center self-start`}
         >
           <Icon
             as={getIconForFeast(feastName)}
-            className={`${isMajor ? 'color-jewish-gold-dark' : 'color-jewish-blue-deep'} `}
+            className='text-inherit'
             size={'xl'}
           />
         </View>
 
         <Box className='min-w-0 '>
-          <Text className='font-display text-xl font-bold truncate'>
+          <Text className='font-display text-jewish-foreground text-xl font-bold truncate'>
             {feastName}
           </Text>
           <Text className='text-sm text-muted-foreground'>{formattedDate}</Text>
